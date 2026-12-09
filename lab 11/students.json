@@ -1,0 +1,23 @@
+use Student
+
+db.createCollection("students")
+
+db.students.insertMany([
+{Rollno:10,Name:"ABC",Age:20,ContactNo:9876543210,EmailId:"abc@gmail.com"},
+{Rollno:11,Name:"ABC",Age:21,ContactNo:9876543211,EmailId:"abc1@gmail.com"},
+{Rollno:12,Name:"John",Age:19,ContactNo:9876543212,EmailId:"john@gmail.com"},
+{Rollno:13,Name:"Ram",Age:22,ContactNo:9876543213,EmailId:"ram@gmail.com"},
+{Rollno:14,Name:"Sam",Age:20,ContactNo:9876543214,EmailId:"sam@gmail.com"}
+])
+
+db.students.updateOne(
+  {Rollno:10},
+  {$set:{EmailId:"newabc@gmail.com"}}
+)
+
+db.students.updateOne(
+  {Rollno:11,Name:"ABC"},
+  {$set:{Name:"FEM"}}
+)
+
+db.students.drop()
