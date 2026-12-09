@@ -1,0 +1,101 @@
+use Employee
+
+db.createCollection("employees")
+
+db.employees.insertMany([
+{
+  EmpId:10,
+  Name:"Rahul",
+  Age:25,
+  Dept:"IT",
+  Salary:60000,
+  EmailId:"rahul@gmail.com"
+},
+{
+  EmpId:11,
+  Name:"ABC",
+  Age:28,
+  Dept:"HR",
+  Salary:45000,
+  EmailId:"abc@gmail.com"
+},
+{
+  EmpId:12,
+  Name:"John",
+  Age:30,
+  Dept:"IT",
+  Salary:70000,
+  EmailId:"john@gmail.com"
+},
+{
+  EmpId:13,
+  Name:"Sam",
+  Age:35,
+  Dept:"HR",
+  Salary:55000,
+  EmailId:"sam@gmail.com"
+},
+{
+  EmpId:14,
+  Name:"Ram",
+  Age:24,
+  Dept:"Sales",
+  Salary:25000,
+  EmailId:"ram@gmail.com"
+},
+{
+  EmpId:15,
+  Name:"Kiran",
+  Age:32,
+  Dept:"IT",
+  Salary:80000,
+  EmailId:"kiran@gmail.com"
+}
+])
+
+db.employees.find()
+db.employees.find(
+  {},
+  {_id:0,Name:1,Dept:1}
+)
+
+db.employees.find({
+  Dept:"IT",
+  Salary:{$gt:50000}
+})
+
+db.employees.find({
+  Age:{$gte:25,$lte:35},
+  Dept:{$in:["IT","HR"]}
+}).sort({Salary:-1})
+
+db.employees.find().sort({Salary:-1}).limit(3)
+
+db.employees.updateOne(
+  {EmpId:10},
+  {$set:{EmailId:"newrahul@gmail.com"}}
+)
+db.employees.updateMany(
+  {Dept:"IT"},
+  {$inc:{Salary:5000}}
+)
+
+db.employees.updateOne(
+  {EmpId:11,Name:"ABC"},
+  {$set:{Name:"FEM"}}
+)
+db.employees.deleteMany({
+  Salary:{$lt:30000}
+})
+
+db.employees.aggregate([
+  {$group:{
+    _id:"$Dept",
+    TotalEmployees:{$sum:1},
+    AverageSalary:{$avg:"$Salary"},
+    MaximumSalary:{$max:"$Salary"}
+  }},
+  {$match:{AverageSalary:{$gt:50000}}}
+])
+
+db.employees.drop()
