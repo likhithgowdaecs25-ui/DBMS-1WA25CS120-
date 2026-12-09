@@ -1,0 +1,108 @@
+use Restaurant
+
+db.createCollection("restaurants")
+
+db.restaurants.insertMany([
+{
+  restaurant_id: "101",
+  name: "Food Palace",
+  town: "Bronx",
+  cuisine: "Indian",
+  address: { zipcode: "10001", street: "Main Road" },
+  grades: [{grade:"A",score:5},{grade:"B",score:8}]
+},
+{
+  restaurant_id: "102",
+  name: "Pizza House",
+  town: "Brooklyn",
+  cuisine: "Italian",
+  address: { zipcode: "10002", street: "Park Road" },
+  grades: [{grade:"A",score:6},{grade:"A",score:9}]
+},
+{
+  restaurant_id: "103",
+  name: "Burger Point",
+  town: "Queens",
+  cuisine: "American",
+  address: { zipcode: "20001", street: "Lake Road" },
+  grades: [{grade:"B",score:12},{grade:"A",score:7}]
+},
+{
+  restaurant_id: "104",
+  name: "Royal Hotel",
+  town: "Bronx",
+  cuisine: "Chinese",
+  address: { zipcode: "10003", street: "MG Road" },
+  grades: [{grade:"A",score:4},{grade:"A",score:6}]
+},
+{
+  restaurant_id: "105",
+  name: "Cafe Coffee",
+  town: "Manhattan",
+  cuisine: "Cafe",
+  address: { zipcode: "30001", street: "Park Street" },
+  grades: [{grade:"B",score:15},{grade:"A",score:10}]
+},
+{
+  restaurant_id: "106",
+  name: "Green Garden",
+  town: "Brooklyn",
+  cuisine: "Vegetarian",
+  address: { zipcode: "10004", street: "Church Road" },
+  grades: [{grade:"A",score:3},{grade:"A",score:5}]
+},
+{
+  restaurant_id: "107",
+  name: "Spicy Kitchen",
+  town: "Queens",
+  cuisine: "Indian",
+  address: { zipcode: "40001", street: "Temple Road" },
+  grades: [{grade:"B",score:9},{grade:"A",score:8}]
+},
+{
+  restaurant_id: "108",
+  name: "Tasty Corner",
+  town: "Bronx",
+  cuisine: "Chinese",
+  address: { zipcode: "10005", street: "Market Road" },
+  grades: [{grade:"A",score:7},{grade:"A",score:6}]
+},
+{
+  restaurant_id: "109",
+  name: "Food World",
+  town: "Manhattan",
+  cuisine: "Italian",
+  address: { zipcode: "50001", street: "Hill Road" },
+  grades: [{grade:"B",score:13},{grade:"A",score:9}]
+},
+{
+  restaurant_id: "110",
+  name: "Sunrise Cafe",
+  town: "Brooklyn",
+  cuisine: "Bakery",
+  address: { zipcode: "10006", street: "Lake Street" },
+  grades: [{grade:"A",score:4},{grade:"A",score:8}]
+}
+])
+
+db.restaurants.find()
+
+db.restaurants.find().sort({name:-1})
+
+db.restaurants.find(
+  {"grades.score":{$lte:10}},
+  {_id:0,restaurant_id:1,name:1,town:1,cuisine:1}
+)
+
+db.restaurants.aggregate([
+  {$unwind:"$grades"},
+  {$group:{
+    _id:"$name",
+    AverageScore:{$avg:"$grades.score"}
+  }}
+])
+
+db.restaurants.find(
+  {"address.zipcode":/^10/},
+  {_id:0,name:1,address:1}
+)
