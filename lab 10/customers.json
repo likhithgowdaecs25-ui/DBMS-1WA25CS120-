@@ -1,0 +1,30 @@
+use CustomerDB
+
+db.createCollection("Customers")
+
+db.Customers.insertMany([
+{Cust_id:1,Acc_Bal:800,Acc_Type:"Z"},
+{Cust_id:1,Acc_Bal:600,Acc_Type:"Z"},
+{Cust_id:2,Acc_Bal:1500,Acc_Type:"A"},
+{Cust_id:2,Acc_Bal:500,Acc_Type:"Z"},
+{Cust_id:3,Acc_Bal:2000,Acc_Type:"Z"}
+])
+
+db.Customers.aggregate([
+  {$match:{Acc_Type:"Z"}},
+  {$group:{
+    _id:"$Cust_id",
+    TotalBalance:{$sum:"$Acc_Bal"}
+  }},
+  {$match:{TotalBalance:{$gt:1200}}}
+])
+
+db.Customers.aggregate([
+  {$group:{
+    _id:"$Cust_id",
+    MinBalance:{$min:"$Acc_Bal"},
+    MaxBalance:{$max:"$Acc_Bal"}
+  }}
+])
+
+db.Customers.drop()
